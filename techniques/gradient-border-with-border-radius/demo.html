@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradient Border with Border Radius</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+
+    .demo-section {
+      margin: 40px 0;
+      padding: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+    }
+
+    /* 渐变边框实现 */
+    .gradient-border {
+      position: relative;
+      width: 140px;
+      height: 80px;
+      border-radius: 100px; 
+      background: conic-gradient(#ff00fa, #fe3, #0f3, #ff00fa);
+      padding: 1px;
+      -webkit-mask: 
+        linear-gradient(#fff 0 100%) content-box,
+        linear-gradient(#fff 0 100%);
+      -webkit-mask-composite: xor;
+      margin: 20px auto;
+    }
+
+    .note {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Gradient Border with Border Radius</h1>
+    
+    <div class="note">
+      <strong>注意：</strong>此示例需要支持 -webkit-mask 和 -webkit-mask-composite 的浏览器（如 Chrome、Safari）。
+    </div>
+
+    <div class="demo-section">
+      <h2>渐变边框演示</h2>
+      <p>这是一个使用 mask 和 background-clip 实现的带圆角渐变边框：</p>
+      
+      <div class="gradient-border"></div>
+      
+      <p>通过控制 <code>padding: 1px</code> 来调整边框宽度。</p>
+    </div>
+
+    <div class="note">
+      <strong>核心 CSS 属性：</strong>
+      <ul>
+        <li><code>-webkit-mask</code>: 定义遮罩层</li>
+        <li><code>-webkit-mask-composite: xor</code>: 实现遮罩合成</li>
+        <li><code>background-clip: content-box</code>: 控制背景绘制区域</li>
+        <li><code>conic-gradient()</code>: 创建角向渐变</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
