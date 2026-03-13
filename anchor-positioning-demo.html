@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anchor Positioning 锚点定位示例</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+
+    .demo-section {
+      margin: 40px 0;
+      padding: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+    }
+
+    .btn-a, .btn-b {
+      padding: 12px 24px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 10px;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .btn-a:hover, .btn-b:hover {
+      background: #0056b3;
+    }
+
+    .anchor {
+      position: absolute;
+      background: #333;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 4px;
+      z-index: 1000;
+      transition: all 0.2s;
+    }
+
+    /* 将元素声明为定位基准点 */
+    .btn-a {
+      anchor-name: --btn-a;
+    }
+
+    .btn-b {
+      anchor-name: --btn-b;
+    }
+
+    /* 当元素被 hover 的时候，改变 C 元素的样式 */
+    .btn-a:hover ~ .anchor {
+      position-anchor: --btn-a;
+      left: anchor(--btn-a center);
+      top: anchor(--btn-a bottom);
+      transform: translate(-50%, 5px);
+    }
+
+    .btn-b:hover ~ .anchor {
+      position-anchor: --btn-b;
+      left: anchor(--btn-b center);
+      top: anchor(--btn-b bottom);
+      transform: translate(-50%, 5px);
+    }
+
+    /* 候补位置示例 */
+    .reference-btn {
+      anchor-name: --reference;
+      padding: 12px 24px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 10px;
+      font-size: 16px;
+    }
+
+    .popover {
+      position: absolute;
+      background: #dc3545;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 4px;
+      z-index: 1000;
+      position-anchor: --reference;
+      left: anchor(--reference center);
+      top: anchor(--reference bottom);
+      transform: translate(-50%, 5px);
+      position-try-fallbacks: --position-bottom;
+    }
+
+    @position-try --position-bottom {
+      left: anchor(--reference center);
+      bottom: anchor(--reference top);
+      top: unset;
+      transform: translate(-50%, -5px);
+    }
+
+    .scroll-container {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .spacer {
+      height: 200px;
+    }
+
+    .note {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Anchor Positioning 锚点定位示例</h1>
+    
+    <div class="note">
+      <strong>注意：</strong>此示例需要 Chrome 125+ 或支持 Anchor Positioning 的浏览器才能正常显示效果。
+    </div>
+
+    <div class="demo-section">
+      <h2>基础锚点定位示例</h2>
+      <p>将鼠标悬停在按钮上，查看弹出层如何基于锚点元素进行定位：</p>
+      
+      <button class="btn-a">按钮 A</button>
+      <button class="btn-b">按钮 B</button>
+      <div class="anchor">这是一个基于锚点定位的弹出层！</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>候补位置示例</h2>
+      <p>滚动容器，观察弹出层如何自动调整位置以保持在可视区域内：</p>
+      
+      <div class="scroll-container">
+        <div class="spacer"></div>
+        <button class="reference-btn">参考按钮</button>
+        <div class="popover">这是一个支持候补位置的弹出层！</div>
+        <div class="spacer"></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>核心 CSS 属性：</strong>
+      <ul>
+        <li><code>anchor-name</code>: 定义锚点元素</li>
+        <li><code>position-anchor</code>: 绑定到指定锚点</li>
+        <li><code>anchor()</code>: 动态计算基于锚点的位置</li>
+        <li><code>position-try-fallbacks</code>: 指定候补定位策略</li>
+        <li><code>@position-try</code>: 定义候补定位规则</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
